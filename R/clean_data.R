@@ -37,4 +37,3 @@ print(c(majors = nrow(majors), variables = ncol(majors), duplicates = duplicate_
         starting_salary_outliers = nrow(starting_salary_outliers),
         four_year_salary_outliers = nrow(four_year_salary_outliers),
         ai_exposure_outliers = nrow(ai_exposure_outliers)))
-

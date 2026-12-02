@@ -5,8 +5,7 @@ library(ggrepel)
 
 #template provided by Philip N.
 # Scatter plot (x-axis = majors affected by AI(least to most), y-axis = median starting salary for graduates after one year of graduating) 
-majors <- read.csv("data/processed/ai_salary_majors_clean.csv",
-                   colClasses = c(cip4 = "character"))
+cleanMajor = read.csv("data/processed/ai_salary_majors_clean.csv")
 
 medianMajorMoney = summarize(majors, MedStartSalary = floor(median(median_starting_salary)), .by = broad_field_short)    
 medianMajorMoney
@@ -35,20 +34,6 @@ fancyplot
 
 
 #Author: Emmanuel Zuniga
-
-# Rows with both plotting variables present
-plotData <- majors[!is.na(majors$ai_exposure) &
-                   !is.na(majors$median_starting_salary), ]
-
-# The salary and exposure extremes, per the plot caption
-labelMajors <- rbind(
-  plotData[which.max(plotData$median_starting_salary), ],
-  plotData[which.min(plotData$median_starting_salary), ],
-  plotData[which.max(plotData$ai_exposure), ],
-  plotData[which.min(plotData$ai_exposure), ]
-)
-labelMajors$plot_label <- labelMajors$field_of_study
-
 salaryExposurePlot <- ggplot(
   plotData,
   aes(x = ai_exposure, y = median_starting_salary)
@@ -137,8 +122,8 @@ salaryExposurePlot <- ggplot(
     plot.margin = margin(20, 25, 15, 20)
   )
 
-# Display in a larger window (only when running interactively)
-if (interactive()) windows(width = 14, height = 9)
+# Display in a larger window
+windows(width = 14, height = 9)
 print(salaryExposurePlot)
 
 # Save the updated graph
