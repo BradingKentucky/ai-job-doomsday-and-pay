@@ -97,6 +97,6 @@ cat("Overall Cross-Validation RMSE: $",
 # 8. Save results
 write.csv(
   cvResults,
-  "baseline_cv_results.csv",
+  "results/baseline_cv_results.csv",
   row.names = FALSE
 )

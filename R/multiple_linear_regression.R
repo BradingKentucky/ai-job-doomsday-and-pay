@@ -27,7 +27,11 @@ for (k in 1:5) {
   known_fields <- !is.na(test_data$broad_field_short)
 
   # If a test field was absent from training, use the training mean.
-  predictions[known_fields] <- predict(model, newdata = test_data[known_fields, ])
+  if (any(known_fields)) {
+    predictions[known_fields] <- predict(
+      model, newdata = test_data[known_fields, , drop = FALSE]
+    )
+  }
   actual <- test_data$median_starting_salary
   results$Baseline_RMSE[k] <- sqrt(mean((actual - baseline_predictions)^2))
   results$Regression_RMSE[k] <- sqrt(mean((actual - predictions)^2))
@@ -39,9 +43,9 @@ regression_rmse <- mean(results$Regression_RMSE)
 improvement <- 100 * (1 - regression_rmse / baseline_rmse)
 results[6, ] <- list("Summary", baseline_rmse, regression_rmse,
                     sum(results$Unseen_Majors))
-results$Baseline_RMSE <- round(results$Baseline_RMSE, 0)
-results$Regression_RMSE <- round(results$Regression_RMSE, 0)
-write.csv(results, "multiple_linear_regression_cv_results.csv", row.names = FALSE)
+
+
+write.csv(results, "results/multiple_linear_regression_cv_results.csv", row.names = FALSE)
 print(results)
 cat("RMSE reduction:", round(improvement, 1), "%\n")
 

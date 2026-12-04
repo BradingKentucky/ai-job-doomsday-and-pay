@@ -1,0 +1,6 @@
+"Model","Average_RMSE","RMSE_Reduction_Percent"
+"Mean-salary baseline",17426.6209233239,0
+"Broad-field linear regression",12468.865660781,28.4493206362653
+"Multiple linear regression",12617.953060969,27.5938053826542
+"Regression tree",17665.6322077688,-1.37152971592447
+"Random forest",12938.045022118,25.7570065990153
