@@ -1,4 +1,13 @@
+# RStudio and local session data
 .Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+.Renviron
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+
+# No Git history in shared ZIPs; .git is maintained automatically by Git.

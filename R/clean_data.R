@@ -29,6 +29,7 @@ ai_exposure_outliers <- majors[is_outlier(majors$ai_exposure),
                                c("cip4", "field_of_study", "ai_exposure")]
 
 # Save data and show results
+dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
 write.csv(majors, "data/processed/ai_salary_majors_clean.csv",
           row.names = FALSE, na = "")
 print(missing_values)

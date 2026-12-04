@@ -123,10 +123,10 @@ results[6, ] <- list(
   sum(results$Unseen_Majors)
 )
 
-results$Baseline_RMSE <- round(results$Baseline_RMSE, 0)
-results$Forest_RMSE <- round(results$Forest_RMSE, 0)
+# Keep full precision so values can be compared across models.
+# Display rounded values in the console if desired, not the CSV.
 
 print(results)
 
 # 7. Save the results
-write.csv(results, "random_forest_results.csv", row.names = FALSE)
+write.csv(results, "results/random_forest_results.csv", row.names = FALSE)
